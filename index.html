@@ -6,77 +6,154 @@
 <meta name="theme-color" content="#101827">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>NIFTY Option Risk Calculator</title>
+<title>NIFTY TradeDesk</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--muted:#9aabc2;--text:#eef4ff;--line:#29384e;--accent:#70a5ff;--red:#ff7777;--green:#69d6a0;--amber:#f4c66b}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101c30,#090f1a 65%);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh;padding:22px 14px 36px}
-main{max-width:560px;margin:auto}.top{margin:8px 2px 20px}.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.top h1{font-size:27px;margin:6px 0}.top p{color:var(--muted);margin:0;line-height:1.45}.card{background:rgba(19,30,48,.96);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0003}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:13px;color:var(--muted)}input{width:100%;background:#0b1423;border:1px solid #34445d;border-radius:11px;padding:13px;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #70a5ff22}.hint{font-size:11px;color:var(--muted);line-height:1.4}.results{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{background:#0b1423;border:1px solid var(--line);border-radius:13px;padding:13px}.result small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.result strong{font-size:23px;overflow-wrap:anywhere}.loss{color:var(--red)}.profit{color:var(--green)}.status{margin-top:13px;border-radius:12px;padding:12px;font-weight:650;font-size:14px;line-height:1.4}.ok{background:#123528;color:#8ce5b7}.warn{background:#3a2b13;color:#ffd98b}.bad{background:#3b1e25;color:#ffaaaa}.wide{grid-column:1/-1}.section-title{font-size:16px;margin:0 0 14px}.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.row:last-child{border:0}.row span{color:var(--muted)}button{border:1px solid var(--line);background:#1b2b43;color:var(--text);border-radius:10px;padding:11px 14px;font:inherit;font-weight:600;cursor:pointer}button:active{transform:scale(.98)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.foot{color:var(--muted);font-size:12px;line-height:1.5;margin:16px 3px}.saved{font-size:12px;color:var(--green);min-height:18px;margin-top:8px}
-@media(max-width:390px){.grid{grid-template-columns:1fr}.results{grid-template-columns:1fr 1fr}.result strong{font-size:20px}}
+:root{color-scheme:dark;--bg:#08111f;--panel:#111e30;--panel2:#0b1626;--line:#263850;--text:#edf4ff;--muted:#9aabc2;--blue:#77aaff;--green:#68d6a0;--red:#ff818b;--amber:#f2c66d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172b47 0,#08111f 55%);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh;padding:18px 13px 40px}
+main{max-width:760px;margin:auto}.top{padding:10px 3px 17px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#8ab8ff,#376bc0);display:grid;place-items:center;color:#071326;font-weight:950;font-size:22px;box-shadow:0 8px 25px #3974c955}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.top h1{font-size:27px;margin:2px 0}.top p{color:var(--muted);margin:5px 0 0;line-height:1.45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 13px}.stat,.card{background:rgba(17,30,48,.96);border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 30px #0002}.stat{padding:13px}.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.stat strong{font-size:20px;overflow-wrap:anywhere}.card{padding:17px;margin:13px 0}.title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section-title{font-size:16px;margin:0}.tag{font-size:10px;color:var(--blue);background:#193151;border:1px solid #2d4d74;border-radius:20px;padding:5px 8px;font-weight:750}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#091422;border:1px solid #31445e;border-radius:10px;padding:11px;color:var(--text);font:inherit;outline:none;min-width:0}textarea{min-height:76px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #77aaff20}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}.result small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.result strong{font-size:21px;overflow-wrap:anywhere}.loss{color:var(--red)}.profit{color:var(--green)}.status{margin-top:11px;border-radius:11px;padding:11px;font-size:13px;font-weight:650;line-height:1.4}.ok{background:#123528;color:#8ce5b7}.warn{background:#3a2b13;color:#ffd98b}.bad{background:#3b1e25;color:#ffaaaa}.hint,.foot{color:var(--muted);font-size:11px;line-height:1.5}.hint{margin:10px 0 0}.foot{margin:17px 3px}
+.presets{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 13px}.preset{padding:8px 12px;font-size:12px}.preset.active{border-color:var(--blue);background:#24446c;color:#fff}
+button{border:1px solid var(--line);background:#1b2d46;color:var(--text);border-radius:10px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer}button:active{transform:scale(.98)}button.primary{background:#2c5fa6;border-color:#477fc9}button.danger{color:#ffb0b5;border-color:#6a3943;background:#321e29}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.row:last-child{border:0}.row span{color:var(--muted)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:590px;font-size:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:650}.empty{color:var(--muted);text-align:center;padding:20px 8px;font-size:13px}.trade-note{max-width:170px;white-space:pre-wrap;overflow-wrap:anywhere}.pill{display:inline-block;border-radius:20px;padding:3px 7px;background:#1a2e47;color:#b9d5ff;font-size:10px}.positive{color:var(--green)}.negative{color:var(--red)}.saved{font-size:11px;color:var(--green);min-height:16px;margin-top:8px}
+@media(max-width:480px){body{padding:13px 10px 30px}.top h1{font-size:23px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:16px}.grid{gap:10px}.card{padding:14px}.result strong{font-size:18px}}
+@media(max-width:350px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
 </style>
 </head>
-<body>
-<main>
- <header class="top"><div class="eyebrow">Offline trading tool</div><h1>NIFTY Option Risk Calculator</h1><p>Check one-lot risk against your limit before entering a trade.</p></header>
- <section class="card">
-  <h2 class="section-title">Your trade inputs</h2>
+<body><main>
+<header class="top"><div class="brand"><div class="logo">N</div><div><div class="eyebrow">Your trading companion</div><h1>NIFTY TradeDesk</h1></div></div><p>Plan risk before entry. Track your day. Learn from every trade.</p></header>
+<section class="stats">
+ <div class="stat"><small>Today's realised P/L</small><strong id="todayPL">₹0</strong></div>
+ <div class="stat"><small>Daily loss remaining</small><strong id="dailyRemaining">₹1,000</strong></div>
+ <div class="stat"><small>Trades today</small><strong id="todayCount">0</strong></div>
+</section>
+<section class="card">
+ <div class="title-row"><h2 class="section-title">Daily risk guard</h2><span class="tag">DISCIPLINE FIRST</span></div>
+ <div class="grid">
+  <div class="field"><label for="dailyLimit">Maximum daily loss (₹)</label><input id="dailyLimit" type="number" min="0" step="50" value="1000"></div>
+  <div class="field"><label>Today's status</label><div id="dailyStatus" class="status ok" style="margin:0">Within daily loss limit.</div></div>
+ </div>
+ <p class="hint">Daily P/L is calculated from the realised P/L amounts you record in your journal. Open/unrealised positions are not included.</p>
+</section>
+<section class="card">
+ <div class="title-row"><h2 class="section-title">Position risk calculator</h2><span class="tag">BEFORE ENTRY</span></div>
+ <div class="grid">
+  <div class="field"><label for="capital">Trading capital (₹)</label><input id="capital" type="number" min="0" step="100" value="20000"></div>
+  <div class="field"><label for="riskLimit">Maximum risk per trade (₹)</label><input id="riskLimit" type="number" min="0" step="50" value="1000"></div>
+  <div class="field"><label for="sl">Option premium SL (points)</label><input id="sl" type="number" min="0" step="0.05" value="10"></div>
+  <div class="field"><label for="qty">Total quantity</label><input id="qty" type="number" min="1" step="1" value="65"></div>
+  <div class="field"><label for="lot">Lot size (units)</label><input id="lot" type="number" min="1" step="1" value="65"></div>
+  <div class="field"><label for="rr">Reward:risk target</label><input id="rr" type="number" min="0.1" step="0.1" value="2"></div>
+ </div>
+ <div class="presets" aria-label="Reward risk presets">
+  <button type="button" class="preset" data-rr="1">1:1</button><button type="button" class="preset" data-rr="1.5">1:1.5</button><button type="button" class="preset active" data-rr="2">1:2</button><button type="button" class="preset" data-rr="3">1:3</button><button type="button" class="preset" data-rr="4">1:4</button>
+ </div>
+ <div class="results">
+  <div class="result"><small>Planned loss (before costs)</small><strong class="loss" id="loss">₹650</strong></div>
+  <div class="result"><small>Target profit</small><strong class="profit" id="target">₹1,300</strong></div>
+  <div class="result"><small>Risk as % of capital</small><strong id="riskPct">3.25%</strong></div>
+  <div class="result"><small>SL distance</small><strong id="slDisplay">10 points</strong></div>
+ </div>
+ <div id="calcStatus" class="status ok" role="status">Within your maximum risk limit.</div>
+ <div class="row"><span>Quantity in lots</span><strong id="lotCount">1 lot</strong></div>
+ <div class="row"><span>Maximum SL points at your risk limit</span><strong id="maxSl">15.38 points</strong></div>
+ <div class="row"><span>Remaining risk allowance</span><strong id="remaining">₹350</strong></div>
+ <div class="actions"><button id="reset" type="button">Reset calculator</button></div><div class="saved" id="saved" aria-live="polite">Inputs save automatically on this device.</div>
+ <p class="hint">Use the current lot size for your selected contract. Actual loss can be higher due to slippage, gaps and charges.</p>
+</section>
+<section class="card">
+ <div class="title-row"><h2 class="section-title">Add a trade to journal</h2><span class="tag">TRADE LOG</span></div>
+ <form id="tradeForm">
   <div class="grid">
-   <div class="field"><label for="capital">Trading capital (₹)</label><input id="capital" type="number" min="0" step="100" value="20000"></div>
-   <div class="field"><label for="riskLimit">Maximum risk (₹)</label><input id="riskLimit" type="number" min="0" step="50" value="1000"></div>
-   <div class="field"><label for="sl">Option premium SL (points)</label><input id="sl" type="number" min="0" step="0.05" value="10"></div>
-   <div class="field"><label for="qty">Total quantity</label><input id="qty" type="number" min="1" step="1" value="65"></div>
-   <div class="field"><label for="lot">Lot size (units)</label><input id="lot" type="number" min="1" step="1" value="65"></div>
-   <div class="field"><label for="rr">Reward:risk target</label><input id="rr" type="number" min="0.1" step="0.1" value="2"></div>
+   <div class="field"><label for="tradeDate">Date</label><input id="tradeDate" type="date" required></div>
+   <div class="field"><label for="symbol">Symbol / contract</label><input id="symbol" maxlength="40" placeholder="e.g. NIFTY 24500 CE" required></div>
+   <div class="field"><label for="direction">Direction</label><select id="direction"><option>Long</option><option>Short</option></select></div>
+   <div class="field"><label for="strategy">Strategy / setup</label><input id="strategy" maxlength="60" placeholder="e.g. Liquidity sweep + OB"></div>
+   <div class="field"><label for="entry">Entry premium</label><input id="entry" type="number" min="0" step="0.05" placeholder="0"></div>
+   <div class="field"><label for="exit">Exit premium</label><input id="exit" type="number" min="0" step="0.05" placeholder="0"></div>
+   <div class="field"><label for="tradeQty">Quantity</label><input id="tradeQty" type="number" min="1" step="1" placeholder="65"></div>
+   <div class="field"><label for="realised">Realised P/L (₹) *</label><input id="realised" type="number" step="0.01" required placeholder="Use minus for loss"></div>
+   <div class="field wide"><label for="notes">Notes / what did you learn?</label><textarea id="notes" maxlength="1000" placeholder="Why did you enter? Was the setup valid? What will you improve?"></textarea></div>
   </div>
-  <p class="hint" style="margin:12px 0 0">Use the lot size shown for your selected NIFTY contract. Quantity should normally be a whole-number multiple of that lot size.</p>
- </section>
- <section class="card">
-  <h2 class="section-title">Calculated outcome</h2>
-  <div class="results">
-   <div class="result"><small>Planned loss (before costs)</small><strong class="loss" id="loss">₹650</strong></div>
-   <div class="result"><small>Target profit</small><strong class="profit" id="target">₹1,300</strong></div>
-   <div class="result"><small>Risk as % of capital</small><strong id="riskPct">3.25%</strong></div>
-   <div class="result"><small>SL distance</small><strong id="slDisplay">10 points</strong></div>
-  </div>
-  <div id="status" class="status ok" role="status">Within your maximum risk limit.</div>
-  <div class="saved" id="saved" aria-live="polite">Your inputs are saved automatically on this device.</div>
- </section>
- <section class="card">
-  <h2 class="section-title">Quick checks</h2>
-  <div class="row"><span>Quantity in lots</span><strong id="lotCount">1 lot</strong></div>
-  <div class="row"><span>Maximum SL points at your risk limit</span><strong id="maxSl">15.38 points</strong></div>
-  <div class="row"><span>Remaining risk allowance</span><strong id="remaining">₹350</strong></div>
-  <div class="actions"><button id="reset" type="button">Reset defaults</button><button id="share" type="button">Share / save calculator</button></div>
- </section>
- <p class="foot"><strong>Important:</strong> This estimates loss as premium SL points × quantity. Actual loss can be higher due to slippage, gaps and charges. Keep your technical stop where your strategy requires it; if the calculated risk is too high, skip the trade rather than forcing a tighter stop. Option buying can lose the full premium paid.</p>
+  <div class="actions"><button class="primary" type="submit">Save trade</button><button type="reset" id="clearForm">Clear form</button></div>
+ </form>
+ <p class="hint">Enter realised P/L manually, including the result after your trade closes. This app does not connect to your broker.</p>
+</section>
+<section class="card">
+ <div class="title-row"><h2 class="section-title">Trade history</h2><span class="tag" id="tradeTotal">0 TRADES</span></div>
+ <div class="actions" style="margin:0 0 12px"><button id="export">Export CSV</button><button id="backup">Backup data</button><button id="restore">Restore backup</button><input id="restoreFile" type="file" accept="application/json" hidden></div>
+ <div class="table-wrap"><table><thead><tr><th>Date</th><th>Contract / setup</th><th>Qty</th><th>Realised P/L</th><th>Notes</th><th></th></tr></thead><tbody id="history"></tbody></table><div class="empty" id="empty">No trades recorded yet. Your saved trades will appear here.</div></div>
+ <div class="actions"><button class="danger" id="deleteAll" type="button">Delete all trade history</button></div>
+ <div class="saved" id="journalMessage" aria-live="polite">Trades are stored locally on this device only.</div>
+</section>
+<p class="foot"><strong>Important:</strong> This is a personal tracking tool, not a broker terminal or financial advice. It does not place orders or sync data across devices. Back up your journal regularly. Keep your technical stop where your strategy requires it; if the calculated risk is too high, skip the trade rather than forcing a tighter stop. Option buying can lose the full premium paid.</p>
 </main>
 <script>
-(function(){
- const ids=['capital','riskLimit','sl','qty','lot','rr'];
- const defaults={capital:20000,riskLimit:1000,sl:10,qty:65,lot:65,rr:2};
- const el=id=>document.getElementById(id);
- function num(id){const v=Number(el(id).value);return Number.isFinite(v)&&v>=0?v:0}
- function money(n){return '₹'+Math.round(n).toLocaleString('en-IN',{maximumFractionDigits:2})}
- function fmt(n){return n.toLocaleString('en-IN',{maximumFractionDigits:2})}
+(()=> {
+ const $=id=>document.getElementById(id), ids=['capital','riskLimit','sl','qty','lot','rr','dailyLimit'];
+ const defaults={capital:20000,riskLimit:1000,sl:10,qty:65,lot:65,rr:2,dailyLimit:1000};
+ const STORE='niftyTradeDesk_v2', SETTINGS='niftyTradeDeskSettings_v2';
+ let trades=[];
+ const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+ const num=id=>{const n=Number($(id).value);return Number.isFinite(n)&&n>=0?n:0};
+ const money=n=>'₹'+Math.abs(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+ const signedMoney=n=>(n<0?'-':n>0?'+':'')+money(n);
+ const fmt=n=>n.toLocaleString('en-IN',{maximumFractionDigits:2});
+ function saveSettings(){try{localStorage.setItem(SETTINGS,JSON.stringify(Object.fromEntries(ids.map(id=>[id,$(id).value]))));$('saved').textContent='Inputs saved on this device.'}catch(e){$('saved').textContent='Could not save settings in this browser.'}}
  function calculate(){
   const capital=num('capital'),limit=num('riskLimit'),sl=num('sl'),qty=num('qty'),lot=Math.max(1,num('lot')),rr=num('rr');
-  const loss=sl*qty,target=loss*rr,pct=capital?loss/capital*100:0,remaining=limit-loss,maxSl=qty?limit/qty:0,lots=qty/lot;
-  el('loss').textContent=money(loss);el('target').textContent=money(target);el('riskPct').textContent=fmt(pct)+'%';el('slDisplay').textContent=fmt(sl)+' points';
-  el('lotCount').textContent=fmt(lots)+(lots===1?' lot':' lots');el('maxSl').textContent=fmt(maxSl)+' points';el('remaining').textContent=(remaining<0?'-':'')+money(Math.abs(remaining));
-  const status=el('status');status.className='status';
-  if(!qty||!sl||!limit){status.classList.add('warn');status.textContent='Enter a positive quantity, stop-loss and risk limit to calculate.'}
-  else if(qty%lot!==0){status.classList.add('warn');status.textContent='Quantity is not a whole-number multiple of the lot size. Check your contract quantity.'}
-  else if(loss>limit){status.classList.add('bad');status.textContent='Over your risk limit by '+money(loss-limit)+'. Skip this trade or reassess; do not force a tighter technical stop.'}
-  else if(loss>limit*.75){status.classList.add('warn');status.textContent='Within your limit, but using more than 75% of it. Remember charges and slippage.'}
-  else{status.classList.add('ok');status.textContent='Within your maximum risk limit. Remember charges and slippage.'}
-  try{localStorage.setItem('niftyRiskCalculator',JSON.stringify(Object.fromEntries(ids.map(id=>[id,el(id).value]))));el('saved').textContent='Inputs saved automatically on this device.'}catch(e){el('saved').textContent='Autosave is unavailable in this browser; calculator still works.'}
+  const loss=sl*qty,target=loss*rr,remaining=limit-loss,lots=qty/lot;
+  $('loss').textContent=money(loss);$('target').textContent=money(target);$('riskPct').textContent=fmt(capital?loss/capital*100:0)+'%';$('slDisplay').textContent=fmt(sl)+' points';
+  $('lotCount').textContent=fmt(lots)+(lots===1?' lot':' lots');$('maxSl').textContent=fmt(qty?limit/qty:0)+' points';$('remaining').textContent=(remaining<0?'-':'')+money(remaining);
+  const s=$('calcStatus');s.className='status';
+  if(!qty||!sl||!limit){s.classList.add('warn');s.textContent='Enter a positive quantity, stop-loss and risk limit.'}
+  else if(qty%lot!==0){s.classList.add('warn');s.textContent='Quantity is not a whole-number multiple of lot size. Check your contract quantity.'}
+  else if(loss>limit){s.classList.add('bad');s.textContent='Over your per-trade risk limit by '+money(loss-limit)+'. Skip or reassess; do not force a tighter technical stop.'}
+  else if(loss>limit*.75){s.classList.add('warn');s.textContent='Within your limit, but using more than 75% of it. Allow for charges and slippage.'}
+  else{s.classList.add('ok');s.textContent='Within your maximum per-trade risk limit. Remember charges and slippage.'}
+  saveSettings();
  }
- try{const saved=JSON.parse(localStorage.getItem('niftyRiskCalculator')||'null');if(saved)ids.forEach(id=>{if(saved[id]!==undefined)el(id).value=saved[id]})}catch(e){}
- ids.forEach(id=>el(id).addEventListener('input',calculate));
- el('reset').addEventListener('click',()=>{ids.forEach(id=>el(id).value=defaults[id]);calculate()});
- el('share').addEventListener('click',async()=>{const text='NIFTY Option Risk Calculator — offline HTML file. Keep this file on your device and open it in your browser.';try{if(navigator.share){await navigator.share({title:'NIFTY Option Risk Calculator',text:text})}else if(navigator.clipboard){await navigator.clipboard.writeText(text);el('saved').textContent='Description copied. Keep this HTML file in your phone storage.'}else{el('saved').textContent='Keep this HTML file in your phone storage.'}}catch(e){}});
- calculate();
+ function persist(){try{localStorage.setItem(STORE,JSON.stringify(trades));$('journalMessage').textContent='Trades saved locally on this device.'}catch(e){$('journalMessage').textContent='Storage failed. Export a backup if possible.'}}
+ function render(){
+  const body=$('history');body.innerHTML='';const sorted=[...trades].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id);
+  $('empty').style.display=sorted.length?'none':'block';$('tradeTotal').textContent=trades.length+' TRADE'+(trades.length===1?'':'S');
+  sorted.forEach(t=>{
+   const tr=document.createElement('tr');
+   const cells=[t.date,`${t.symbol||''}${t.strategy?' · '+t.strategy:''}`,t.qty||'—',signedMoney(Number(t.pl)||0),t.notes||''];
+   cells.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===3)td.className=Number(t.pl)>=0?'positive':'negative';if(i===4)td.className='trade-note';tr.appendChild(td)});
+   const td=document.createElement('td'),btn=document.createElement('button');btn.textContent='Delete';btn.className='danger';btn.type='button';btn.addEventListener('click',()=>{if(confirm('Delete this trade from your journal?')){trades=trades.filter(x=>x.id!==t.id);persist();render()}});td.appendChild(btn);tr.appendChild(td);body.appendChild(tr);
+  });
+  const today=localDate(),todayTrades=trades.filter(t=>t.date===today),pl=todayTrades.reduce((s,t)=>s+(Number(t.pl)||0),0),daily=num('dailyLimit'),left=daily+Math.min(0,pl);
+  $('todayPL').textContent=signedMoney(pl);$('todayPL').className=pl<0?'negative':'positive';$('dailyRemaining').textContent=money(Math.max(0,left));$('todayCount').textContent=todayTrades.length;
+  const ds=$('dailyStatus');ds.className='status';
+  if(daily<=0){ds.classList.add('warn');ds.textContent='Set a daily loss limit to activate the guard.'}
+  else if(pl<=-daily){ds.classList.add('bad');ds.textContent='Daily loss limit reached or exceeded. Stop trading for the day.'}
+  else if(pl<0){ds.classList.add('warn');ds.textContent=money(left)+' of daily loss allowance remains.'}
+  else{ds.classList.add('ok');ds.textContent='Within daily loss limit.'}
+ }
+ ids.forEach(id=>$(id).addEventListener('input',()=>{if(id==='dailyLimit')saveSettings();calculate();render()}));
+ document.querySelectorAll('[data-rr]').forEach(b=>b.addEventListener('click',()=>{$('rr').value=b.dataset.rr;document.querySelectorAll('[data-rr]').forEach(x=>x.classList.toggle('active',x===b));calculate()}));
+ $('reset').addEventListener('click',()=>{ids.forEach(id=>$(id).value=defaults[id]);document.querySelectorAll('[data-rr]').forEach(x=>x.classList.toggle('active',x.dataset.rr==='2'));calculate();render()});
+ $('tradeDate').value=localDate();
+ $('tradeForm').addEventListener('submit',e=>{
+  e.preventDefault();const pl=Number($('realised').value);if(!Number.isFinite(pl)){alert('Enter a valid realised P/L amount.');return}
+  trades.push({id:Date.now()+Math.floor(Math.random()*1000),date:$('tradeDate').value,symbol:$('symbol').value.trim(),direction:$('direction').value,strategy:$('strategy').value.trim(),entry:$('entry').value,exit:$('exit').value,qty:$('tradeQty').value,pl,notes:$('notes').value.trim()});
+  persist();render();$('tradeForm').reset();$('tradeDate').value=localDate();$('journalMessage').textContent='Trade saved. Nice work recording it.';
+ });
+ $('export').addEventListener('click',()=>{
+  const header=['Date','Symbol','Direction','Strategy','Entry','Exit','Quantity','Realised P/L','Notes'];
+  const rows=trades.map(t=>[t.date,t.symbol,t.direction,t.strategy,t.entry,t.exit,t.qty,t.pl,t.notes]);
+  const csv=[header,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='nifty-trade-journal.csv';a.click();URL.revokeObjectURL(a.href);
+ });
+ $('backup').addEventListener('click',()=>{const data={version:2,settings:Object.fromEntries(ids.map(id=>[id,$(id).value])),trades};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='nifty-tradedesk-backup.json';a.click();URL.revokeObjectURL(a.href)});
+ $('restore').addEventListener('click',()=>$('restoreFile').click());
+ $('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.trades))throw new Error('Invalid backup');if(!confirm('Restore this backup? Current journal data will be replaced.'))return;trades=data.trades;if(data.settings)ids.forEach(id=>{if(data.settings[id]!==undefined)$(id).value=data.settings[id]});persist();calculate();render();$('journalMessage').textContent='Backup restored.'}catch(err){alert('Could not restore: '+err.message)}finally{e.target.value=''}});
+ $('deleteAll').addEventListener('click',()=>{if(!trades.length)return;if(confirm('Permanently delete all trades saved on this device? Export a backup first if you need one.')){trades=[];persist();render()}});
+ try{const settings=JSON.parse(localStorage.getItem(SETTINGS)||'null');if(settings)ids.forEach(id=>{if(settings[id]!==undefined)$(id).value=settings[id]});trades=JSON.parse(localStorage.getItem(STORE)||'[]');if(!Array.isArray(trades))trades=[]}catch(e){trades=[]}
+ document.querySelectorAll('[data-rr]').forEach(x=>x.classList.toggle('active',Number(x.dataset.rr)===Number($('rr').value)));
+ calculate();render();
+ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
-</script>
-</body>
-</html>
+</script></body></html>
