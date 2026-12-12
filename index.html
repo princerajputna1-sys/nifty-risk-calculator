@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>NIFTY Option Risk Calculator</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--muted:#9aabc2;--text:#eef4ff;--line:#29384e;--accent:#70a5ff;--red:#ff7777;--green:#69d6a0;--amber:#f4c66b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101c30,#090f1a 65%);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh;padding:22px 14px 36px}
+main{max-width:560px;margin:auto}.top{margin:8px 2px 20px}.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.top h1{font-size:27px;margin:6px 0}.top p{color:var(--muted);margin:0;line-height:1.45}.card{background:rgba(19,30,48,.96);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0003}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:13px;color:var(--muted)}input{width:100%;background:#0b1423;border:1px solid #34445d;border-radius:11px;padding:13px;color:var(--text);font:inherit;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #70a5ff22}.hint{font-size:11px;color:var(--muted);line-height:1.4}.results{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{background:#0b1423;border:1px solid var(--line);border-radius:13px;padding:13px}.result small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.result strong{font-size:23px;overflow-wrap:anywhere}.loss{color:var(--red)}.profit{color:var(--green)}.status{margin-top:13px;border-radius:12px;padding:12px;font-weight:650;font-size:14px;line-height:1.4}.ok{background:#123528;color:#8ce5b7}.warn{background:#3a2b13;color:#ffd98b}.bad{background:#3b1e25;color:#ffaaaa}.wide{grid-column:1/-1}.section-title{font-size:16px;margin:0 0 14px}.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.row:last-child{border:0}.row span{color:var(--muted)}button{border:1px solid var(--line);background:#1b2b43;color:var(--text);border-radius:10px;padding:11px 14px;font:inherit;font-weight:600;cursor:pointer}button:active{transform:scale(.98)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.foot{color:var(--muted);font-size:12px;line-height:1.5;margin:16px 3px}.saved{font-size:12px;color:var(--green);min-height:18px;margin-top:8px}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.results{grid-template-columns:1fr 1fr}.result strong{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+ <header class="top"><div class="eyebrow">Offline trading tool</div><h1>NIFTY Option Risk Calculator</h1><p>Check one-lot risk against your limit before entering a trade.</p></header>
+ <section class="card">
+  <h2 class="section-title">Your trade inputs</h2>
+  <div class="grid">
+   <div class="field"><label for="capital">Trading capital (₹)</label><input id="capital" type="number" min="0" step="100" value="20000"></div>
+   <div class="field"><label for="riskLimit">Maximum risk (₹)</label><input id="riskLimit" type="number" min="0" step="50" value="1000"></div>
+   <div class="field"><label for="sl">Option premium SL (points)</label><input id="sl" type="number" min="0" step="0.05" value="10"></div>
+   <div class="field"><label for="qty">Total quantity</label><input id="qty" type="number" min="1" step="1" value="65"></div>
+   <div class="field"><label for="lot">Lot size (units)</label><input id="lot" type="number" min="1" step="1" value="65"></div>
+   <div class="field"><label for="rr">Reward:risk target</label><input id="rr" type="number" min="0.1" step="0.1" value="2"></div>
+  </div>
+  <p class="hint" style="margin:12px 0 0">Use the lot size shown for your selected NIFTY contract. Quantity should normally be a whole-number multiple of that lot size.</p>
+ </section>
+ <section class="card">
+  <h2 class="section-title">Calculated outcome</h2>
+  <div class="results">
+   <div class="result"><small>Planned loss (before costs)</small><strong class="loss" id="loss">₹650</strong></div>
+   <div class="result"><small>Target profit</small><strong class="profit" id="target">₹1,300</strong></div>
+   <div class="result"><small>Risk as % of capital</small><strong id="riskPct">3.25%</strong></div>
+   <div class="result"><small>SL distance</small><strong id="slDisplay">10 points</strong></div>
+  </div>
+  <div id="status" class="status ok" role="status">Within your maximum risk limit.</div>
+  <div class="saved" id="saved" aria-live="polite">Your inputs are saved automatically on this device.</div>
+ </section>
+ <section class="card">
+  <h2 class="section-title">Quick checks</h2>
+  <div class="row"><span>Quantity in lots</span><strong id="lotCount">1 lot</strong></div>
+  <div class="row"><span>Maximum SL points at your risk limit</span><strong id="maxSl">15.38 points</strong></div>
+  <div class="row"><span>Remaining risk allowance</span><strong id="remaining">₹350</strong></div>
+  <div class="actions"><button id="reset" type="button">Reset defaults</button><button id="share" type="button">Share / save calculator</button></div>
+ </section>
+ <p class="foot"><strong>Important:</strong> This estimates loss as premium SL points × quantity. Actual loss can be higher due to slippage, gaps and charges. Keep your technical stop where your strategy requires it; if the calculated risk is too high, skip the trade rather than forcing a tighter stop. Option buying can lose the full premium paid.</p>
+</main>
+<script>
+(function(){
+ const ids=['capital','riskLimit','sl','qty','lot','rr'];
+ const defaults={capital:20000,riskLimit:1000,sl:10,qty:65,lot:65,rr:2};
+ const el=id=>document.getElementById(id);
+ function num(id){const v=Number(el(id).value);return Number.isFinite(v)&&v>=0?v:0}
+ function money(n){return '₹'+Math.round(n).toLocaleString('en-IN',{maximumFractionDigits:2})}
+ function fmt(n){return n.toLocaleString('en-IN',{maximumFractionDigits:2})}
+ function calculate(){
+  const capital=num('capital'),limit=num('riskLimit'),sl=num('sl'),qty=num('qty'),lot=Math.max(1,num('lot')),rr=num('rr');
+  const loss=sl*qty,target=loss*rr,pct=capital?loss/capital*100:0,remaining=limit-loss,maxSl=qty?limit/qty:0,lots=qty/lot;
+  el('loss').textContent=money(loss);el('target').textContent=money(target);el('riskPct').textContent=fmt(pct)+'%';el('slDisplay').textContent=fmt(sl)+' points';
+  el('lotCount').textContent=fmt(lots)+(lots===1?' lot':' lots');el('maxSl').textContent=fmt(maxSl)+' points';el('remaining').textContent=(remaining<0?'-':'')+money(Math.abs(remaining));
+  const status=el('status');status.className='status';
+  if(!qty||!sl||!limit){status.classList.add('warn');status.textContent='Enter a positive quantity, stop-loss and risk limit to calculate.'}
+  else if(qty%lot!==0){status.classList.add('warn');status.textContent='Quantity is not a whole-number multiple of the lot size. Check your contract quantity.'}
+  else if(loss>limit){status.classList.add('bad');status.textContent='Over your risk limit by '+money(loss-limit)+'. Skip this trade or reassess; do not force a tighter technical stop.'}
+  else if(loss>limit*.75){status.classList.add('warn');status.textContent='Within your limit, but using more than 75% of it. Remember charges and slippage.'}
+  else{status.classList.add('ok');status.textContent='Within your maximum risk limit. Remember charges and slippage.'}
+  try{localStorage.setItem('niftyRiskCalculator',JSON.stringify(Object.fromEntries(ids.map(id=>[id,el(id).value]))));el('saved').textContent='Inputs saved automatically on this device.'}catch(e){el('saved').textContent='Autosave is unavailable in this browser; calculator still works.'}
+ }
+ try{const saved=JSON.parse(localStorage.getItem('niftyRiskCalculator')||'null');if(saved)ids.forEach(id=>{if(saved[id]!==undefined)el(id).value=saved[id]})}catch(e){}
+ ids.forEach(id=>el(id).addEventListener('input',calculate));
+ el('reset').addEventListener('click',()=>{ids.forEach(id=>el(id).value=defaults[id]);calculate()});
+ el('share').addEventListener('click',async()=>{const text='NIFTY Option Risk Calculator — offline HTML file. Keep this file on your device and open it in your browser.';try{if(navigator.share){await navigator.share({title:'NIFTY Option Risk Calculator',text:text})}else if(navigator.clipboard){await navigator.clipboard.writeText(text);el('saved').textContent='Description copied. Keep this HTML file in your phone storage.'}else{el('saved').textContent='Keep this HTML file in your phone storage.'}}catch(e){}});
+ calculate();
+})();
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+</script>
+</body>
+</html>
