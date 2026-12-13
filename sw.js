@@ -1,4 +1,4 @@
-const CACHE = "pipora-v5";
+const CACHE = "pipora-v7";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))));
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("pipora-") && k !== CACHE).map(k => caches.delete(k))))));
